@@ -1,0 +1,50 @@
+Atividade 1 Conta bancária 
+
+
+public class ContaBancaria {
+
+    String titular;
+    int numeroConta;
+    double saldo;
+
+    // Método para depositar
+    public void depositar(double valor) {
+        saldo = saldo + valor;
+        System.out.println("Depósito realizado!");
+    }
+
+    // Método para sacar
+    public void sacar(double valor) {
+        if (valor <= saldo) {
+            saldo = saldo - valor;
+            System.out.println("Saque realizado!");
+        } else {
+            System.out.println("Saldo insuficiente!");
+        }
+    }
+
+    // Método para exibir o saldo
+    public void exibirSaldo() {
+        System.out.println("Saldo atual: R$ " + saldo);
+    }
+
+    public static void main(String[] args) {
+
+        ContaBancaria conta1 = new ContaBancaria();
+
+        conta1.titular = "João";
+        conta1.numeroConta = 12345;
+        conta1.saldo = 1000;
+
+        conta1.exibirSaldo();
+
+        conta1.depositar(500);
+
+        conta1.sacar(200);
+
+        conta1.exibirSaldo();
+    }
+}
+
+
+
